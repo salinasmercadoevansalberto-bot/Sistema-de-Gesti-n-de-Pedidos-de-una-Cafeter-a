@@ -1,21 +1,19 @@
 #pragma once
 
-#pragma once
-
 #include <iostream>
 #include <string>
 
 using namespace std;
 
-// Clase Producto
+// Guarda los datos de un producto de la cafeteria.
 class Producto
 {
 private:
-    int codigo;
-    string nombre;
-    string categoria;
-    double precio;
-    bool disponible;
+    int codigo;          // Identificador unico del producto.
+    string nombre;       // Nombre que se muestra al usuario.
+    string categoria;    // Categoria a la que pertenece.
+    double precio;       // Precio de una unidad.
+    bool disponible;     // Indica si se puede pedir.
 
 public:
     Producto();
@@ -38,15 +36,19 @@ public:
 };
 
 
-// Arreglo dinamico de productos
+// Guarda productos en un arreglo dinamico que puede crecer.
 class ArregloProductos
 {
 private:
-    Producto* productos;
-    int cantidad;
-    int capacidad;
+    Producto* productos; // Direccion del arreglo dinamico.
+    int cantidad;        // Productos que estan guardados.
+    int capacidad;       // Espacios disponibles en el arreglo.
 
     void ampliarArreglo();
+
+    // Evita copiar el puntero que administra el arreglo.
+    ArregloProductos(const ArregloProductos& otro);
+    ArregloProductos& operator=(const ArregloProductos& otro);
 
 public:
     ArregloProductos();
@@ -70,20 +72,20 @@ public:
 };
 
 
-// Nodo del arbol de productos
+// Guarda un producto y sus enlaces al hijo izquierdo y derecho.
 struct NodoArbolProducto
 {
-    Producto dato;
-    NodoArbolProducto* izquierdo;
-    NodoArbolProducto* derecho;
+    Producto dato;                    // Producto guardado en el nodo.
+    NodoArbolProducto* izquierdo;     // Enlace al hijo con codigo menor.
+    NodoArbolProducto* derecho;       // Enlace al hijo con codigo mayor.
 };
 
 
-// Arbol binario de busqueda
+// Organiza los productos en un arbol por codigo.
 class ArbolProductos
 {
 private:
-    NodoArbolProducto* raiz;
+    NodoArbolProducto* raiz; // Primer nodo del arbol.
 
     NodoArbolProducto* insertar(
         NodoArbolProducto* nodo,
@@ -98,6 +100,10 @@ private:
     void mostrarPostorden(NodoArbolProducto* nodo) const;
 
     void liberarArbol(NodoArbolProducto* nodo);
+
+    // Evita compartir los nodos del arbol entre dos objetos.
+    ArbolProductos(const ArbolProductos& otro);
+    ArbolProductos& operator=(const ArbolProductos& otro);
 
 public:
     ArbolProductos();
@@ -114,18 +120,18 @@ public:
 };
 
 
-// Clase Pedido
+// Guarda los datos y el estado de un pedido.
 class Pedido
 {
 private:
-    int numeroPedido;
-    string nombreCliente;
-    int codigoProducto;
-    string nombreProducto;
-    int cantidad;
-    double precioUnitario;
-    double total;
-    string estado;
+    int numeroPedido;           // Numero asignado al pedido.
+    string nombreCliente;       // Cliente que realizo el pedido.
+    int codigoProducto;         // Codigo del producto solicitado.
+    string nombreProducto;      // Nombre guardado al crear el pedido.
+    int cantidad;               // Unidades que solicito el cliente.
+    double precioUnitario;      // Precio de cada unidad.
+    double total;               // Cantidad multiplicada por el precio.
+    string estado;              // Estado actual del pedido.
 
 public:
     Pedido();
@@ -151,20 +157,24 @@ public:
 };
 
 
-// Nodo de la cola
+// Guarda un pedido y el enlace al siguiente nodo de la cola.
 struct NodoCola
 {
-    Pedido dato;
-    NodoCola* siguiente;
+    Pedido dato;          // Pedido guardado en el nodo.
+    NodoCola* siguiente;  // Enlace al siguiente pedido.
 };
 
 
-// Cola de pedidos pendientes
+// Administra pedidos pendientes en orden FIFO.
 class ColaPedidos
 {
 private:
-    NodoCola* frente;
-    NodoCola* final;
+    NodoCola* frente; // Primer pedido que se procesara.
+    NodoCola* final;  // Ultimo pedido agregado.
+
+    // Evita compartir los nodos de la cola entre dos objetos.
+    ColaPedidos(const ColaPedidos& otra);
+    ColaPedidos& operator=(const ColaPedidos& otra);
 
 public:
     ColaPedidos();
@@ -182,19 +192,23 @@ public:
 };
 
 
-// Nodo de la lista enlazada
+// Guarda un pedido y el enlace al siguiente pedido procesado.
 struct NodoLista
 {
-    Pedido dato;
-    NodoLista* siguiente;
+    Pedido dato;          // Pedido procesado guardado en el nodo.
+    NodoLista* siguiente; // Enlace al siguiente pedido.
 };
 
 
-// Lista de pedidos procesados
+// Administra los pedidos que ya fueron procesados.
 class ListaProcesados
 {
 private:
-    NodoLista* cabeza;
+    NodoLista* cabeza; // Primer pedido procesado de la lista.
+
+    // Evita compartir los nodos de la lista entre dos objetos.
+    ListaProcesados(const ListaProcesados& otra);
+    ListaProcesados& operator=(const ListaProcesados& otra);
 
 public:
     ListaProcesados();
@@ -213,19 +227,23 @@ public:
 };
 
 
-// Nodo del historial
+// Guarda una operacion y el enlace a la operacion anterior.
 struct NodoHistorial
 {
-    string operacion;
-    NodoHistorial* siguiente;
+    string operacion;       // Descripcion de una operacion.
+    NodoHistorial* siguiente; // Enlace a la operacion anterior.
 };
 
 
-// Pila de historial de operaciones
+// Administra las operaciones en orden LIFO.
 class Historial
 {
 private:
-    NodoHistorial* cima;
+    NodoHistorial* cima; // Operacion mas reciente de la pila.
+
+    // Evita compartir los nodos de la pila entre dos objetos.
+    Historial(const Historial& otro);
+    Historial& operator=(const Historial& otro);
 
 public:
     Historial();
@@ -241,17 +259,17 @@ public:
 };
 
 
-// Clase principal del sistema
+// Coordina los menus y las estructuras del sistema.
 class SistemaCafeteria
 {
 private:
-    ArregloProductos productos;
-    ArbolProductos arbolProductos;
-    ColaPedidos colaPedidos;
-    ListaProcesados listaProcesados;
-    Historial historial;
+    ArregloProductos productos;       // Productos en el arreglo principal.
+    ArbolProductos arbolProductos;    // Productos organizados por codigo.
+    ColaPedidos colaPedidos;          // Pedidos que esperan procesamiento.
+    ListaProcesados listaProcesados;   // Pedidos que ya se entregaron.
+    Historial historial;               // Registro de operaciones.
 
-    int siguienteNumeroPedido;
+    int siguienteNumeroPedido; // Numero para el proximo pedido.
 
     // Menus
     void mostrarMenuProductos();
@@ -259,6 +277,8 @@ private:
     void mostrarMenuArbol();
 
     // Gestion de productos
+    // Carga los productos predeterminados al iniciar el sistema.
+    void cargarProductosIniciales();
     void registrarProducto();
     void listarProductos();
     void ordenarProductos();
