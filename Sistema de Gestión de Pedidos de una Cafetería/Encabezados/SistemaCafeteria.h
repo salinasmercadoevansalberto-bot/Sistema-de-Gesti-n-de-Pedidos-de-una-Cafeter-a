@@ -56,6 +56,8 @@ public:
 
     bool agregarProducto(const Producto& producto);
 
+    bool modificarProducto(int codigoActual, const Producto& productoNuevo);
+
     void mostrarProductos() const;
 
     bool buscarSecuencial(int codigo,
@@ -91,6 +93,10 @@ private:
         NodoArbolProducto* nodo,
         const Producto& producto);
 
+    NodoArbolProducto* eliminar(
+        NodoArbolProducto* nodo,
+        int codigo);
+
     NodoArbolProducto* buscar(
         NodoArbolProducto* nodo,
         int codigo) const;
@@ -110,6 +116,8 @@ public:
     ~ArbolProductos();
 
     void insertarProducto(const Producto& producto);
+
+    bool modificarProducto(int codigoActual, const Producto& productoNuevo);
 
     bool buscarProducto(int codigo,
         Producto& encontrado) const;
@@ -280,6 +288,7 @@ private:
     // Carga los productos predeterminados al iniciar el sistema.
     void cargarProductosIniciales();
     void registrarProducto();
+    void modificarProducto();
     void listarProductos();
     void ordenarProductos();
     void buscarProducto();

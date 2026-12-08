@@ -38,6 +38,51 @@ NodoArbolProducto* ArbolProductos::insertar(NodoArbolProducto* nodo, const Produ
     return nodo;
 }
 
+// Elimina un nodo y conserva la organizacion del arbol por codigo.
+NodoArbolProducto* ArbolProductos::eliminar(NodoArbolProducto* nodo, int codigo)
+{
+    if (nodo == nullptr)
+    {
+        return nullptr;
+    }
+
+    if (codigo < nodo->dato.getCodigo())
+    {
+        nodo->izquierdo = eliminar(nodo->izquierdo, codigo);
+    }
+    else if (codigo > nodo->dato.getCodigo())
+    {
+        nodo->derecho = eliminar(nodo->derecho, codigo);
+    }
+    else
+    {
+        if (nodo->izquierdo == nullptr)
+        {
+            NodoArbolProducto* hijo = nodo->derecho;
+            delete nodo;
+            return hijo;
+        }
+
+        if (nodo->derecho == nullptr)
+        {
+            NodoArbolProducto* hijo = nodo->izquierdo;
+            delete nodo;
+            return hijo;
+        }
+
+        NodoArbolProducto* sucesor = nodo->derecho;
+        while (sucesor->izquierdo != nullptr)
+        {
+            sucesor = sucesor->izquierdo;
+        }
+
+        nodo->dato = sucesor->dato;
+        nodo->derecho = eliminar(nodo->derecho, sucesor->dato.getCodigo());
+    }
+
+    return nodo;
+}
+
 // Busca recursivamente el codigo en el arbol.
 NodoArbolProducto* ArbolProductos::buscar(NodoArbolProducto* nodo, int codigo) const
 {
@@ -102,6 +147,32 @@ void ArbolProductos::liberarArbol(NodoArbolProducto* nodo)
 void ArbolProductos::insertarProducto(const Producto& producto)
 {
     raiz = insertar(raiz, producto);
+}
+
+// Actualiza un producto y lo reubica si cambia su codigo.
+bool ArbolProductos::modificarProducto(int codigoActual, const Producto& productoNuevo)
+{
+    NodoArbolProducto* productoActual = buscar(raiz, codigoActual);
+
+    if (productoActual == nullptr)
+    {
+        return false;
+    }
+
+    if (codigoActual == productoNuevo.getCodigo())
+    {
+        productoActual->dato = productoNuevo;
+        return true;
+    }
+
+    if (buscar(raiz, productoNuevo.getCodigo()) != nullptr)
+    {
+        return false;
+    }
+
+    raiz = eliminar(raiz, codigoActual);
+    raiz = insertar(raiz, productoNuevo);
+    return true;
 }
 
 // Busca un producto y copia sus datos si existe.

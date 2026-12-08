@@ -52,6 +52,37 @@ bool ArregloProductos::agregarProducto(const Producto& producto)
     return true;
 }
 
+// Reemplaza un producto si el nuevo codigo no pertenece a otro producto.
+bool ArregloProductos::modificarProducto(int codigoActual, const Producto& productoNuevo)
+{
+    int posicion = -1;
+
+    for (int i = 0; i < cantidad; i++)
+    {
+        if (productos[i].getCodigo() == codigoActual)
+        {
+            posicion = i;
+            break;
+        }
+    }
+
+    if (posicion == -1)
+    {
+        return false;
+    }
+
+    for (int i = 0; i < cantidad; i++)
+    {
+        if (i != posicion && productos[i].getCodigo() == productoNuevo.getCodigo())
+        {
+            return false;
+        }
+    }
+
+    productos[posicion] = productoNuevo;
+    return true;
+}
+
 // Muestra todos los productos guardados en el arreglo.
 void ArregloProductos::mostrarProductos() const
 {

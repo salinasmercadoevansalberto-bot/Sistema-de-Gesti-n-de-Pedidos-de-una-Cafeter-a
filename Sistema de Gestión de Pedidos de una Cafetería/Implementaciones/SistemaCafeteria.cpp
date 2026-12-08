@@ -114,7 +114,8 @@ void SistemaCafeteria::mostrarMenuProductos()
         cout << "1. Agregar un producto" << endl;
         cout << "2. Ver productos registrados" << endl;
         cout << "3. Ordenar productos por codigo, nombre o precio" << endl;
-        cout << "4. Buscar un producto por codigo" << endl;
+        cout << "4. Modificar los datos de un producto" << endl;
+        cout << "5. Buscar un producto por codigo" << endl;
         cout << "0. Regresar al menu principal" << endl;
         cout << "Seleccione una opcion: ";
         cin >> opcion;
@@ -142,6 +143,9 @@ void SistemaCafeteria::mostrarMenuProductos()
             ordenarProductos();
             break;
         case 4:
+            modificarProducto();
+            break;
+        case 5:
             buscarProducto();
             break;
         case 0:
@@ -224,6 +228,109 @@ void SistemaCafeteria::registrarProducto()
     {
         cout << "Ya existe un producto con ese codigo." << endl;
     }
+}
+
+// Pide nuevos datos y actualiza el producto en el arreglo y en el arbol.
+void SistemaCafeteria::modificarProducto()
+{
+    int codigoActual;
+    Producto productoActual;
+
+    cout << "Ingrese el codigo del producto que desea modificar: ";
+    cin >> codigoActual;
+    if (!cin)
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "El codigo debe ser un numero." << endl;
+        return;
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    if (!productos.buscarSecuencial(codigoActual, productoActual))
+    {
+        cout << "No existe un producto con ese codigo." << endl;
+        return;
+    }
+
+    cout << "Datos actuales del producto:" << endl;
+    productoActual.mostrarProducto();
+
+    int codigoNuevo;
+    string nombreNuevo;
+    string categoriaNueva;
+    double precioNuevo;
+    int disponibilidadNueva;
+
+    cout << "Ingrese el nuevo codigo: ";
+    cin >> codigoNuevo;
+    if (!cin)
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "El codigo debe ser un numero." << endl;
+        return;
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    if (codigoNuevo <= 0)
+    {
+        cout << "El codigo debe ser mayor que cero." << endl;
+        return;
+    }
+
+    cout << "Ingrese el nuevo nombre: ";
+    getline(cin, nombreNuevo);
+    cout << "Ingrese la nueva categoria: ";
+    getline(cin, categoriaNueva);
+
+    cout << "Ingrese el nuevo precio: ";
+    cin >> precioNuevo;
+    if (!cin)
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "El precio debe ser un numero." << endl;
+        return;
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    if (precioNuevo < 0)
+    {
+        cout << "El precio no puede ser negativo." << endl;
+        return;
+    }
+
+    cout << "Disponible (1 = Si, 0 = No): ";
+    cin >> disponibilidadNueva;
+    if (!cin || (disponibilidadNueva != 0 && disponibilidadNueva != 1))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Ingrese 1 para disponible o 0 para no disponible." << endl;
+        return;
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    Producto productoNuevo(codigoNuevo, nombreNuevo, categoriaNueva,
+        precioNuevo, disponibilidadNueva == 1);
+
+    if (!productos.modificarProducto(codigoActual, productoNuevo))
+    {
+        cout << "No se pudo modificar. El codigo nuevo ya esta registrado." << endl;
+        return;
+    }
+
+    if (!arbolProductos.modificarProducto(codigoActual, productoNuevo))
+    {
+        // Restaura el producto en el arreglo si no se pudo actualizar el arbol.
+        productos.modificarProducto(codigoNuevo, productoActual);
+        cout << "No se pudo actualizar el arbol de productos." << endl;
+        return;
+    }
+
+    cout << "Producto modificado correctamente." << endl;
+    registrarOperacion("Se modifico el producto " + productoActual.getNombre() + ".");
 }
 
 // Muestra los productos guardados en el arreglo.
