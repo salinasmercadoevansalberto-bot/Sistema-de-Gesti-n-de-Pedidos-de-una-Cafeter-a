@@ -1,0 +1,78 @@
+DICCIONARIO DE VARIABLES
+Sistema de Gestion de Pedidos de una Cafeteria
+
+Este diccionario describe las variables de las clases y estructuras actuales del sistema.
+
+1. CLASE PRODUCTO
+
+codigo (int): Identificador del producto.
+nombre (string): Nombre del producto.
+categoria (string): Categoria a la que pertenece.
+precio (double): Precio por unidad.
+disponible (bool): Indica si se puede incluir en un pedido.
+
+2. ARREGLO DINAMICO DE PRODUCTOS
+
+productos (Producto*): Puntero al arreglo dinamico.
+cantidad (int): Numero de productos guardados.
+capacidad (int): Espacios disponibles en el arreglo.
+
+3. ARBOL BINARIO DE PRODUCTOS
+
+dato (Producto): Producto guardado en un nodo.
+izquierdo (NodoArbolProducto*): Enlace al hijo con codigo menor.
+derecho (NodoArbolProducto*): Enlace al hijo con codigo mayor.
+raiz (NodoArbolProducto*): Primer nodo del arbol.
+
+4. CLASE PEDIDO
+
+numeroPedido (int): Numero que identifica el pedido.
+nombreCliente (string): Nombre del cliente que realizo el pedido.
+codigoProducto (int): Codigo del producto solicitado.
+nombreProducto (string): Nombre del producto solicitado.
+cantidad (int): Unidades que pidio el cliente.
+precioUnitario (double): Precio de cada unidad.
+total (double): Resultado de multiplicar cantidad por precio unitario.
+estado (string): Estado actual del pedido, por ejemplo, Pendiente o Entregado.
+
+5. COLA DE PEDIDOS PENDIENTES
+
+dato (Pedido): Pedido guardado en el nodo de la cola.
+siguiente (NodoCola*): Enlace al siguiente nodo.
+frente (NodoCola*): Primer pedido que se atendera.
+final (NodoCola*): Ultimo pedido agregado.
+
+6. LISTA DE PEDIDOS PROCESADOS
+
+dato (Pedido): Pedido guardado en el nodo de la lista.
+siguiente (NodoLista*): Enlace al siguiente nodo.
+cabeza (NodoLista*): Primer nodo de la lista.
+
+7. PILA DEL HISTORIAL
+
+operacion (string): Descripcion de una operacion del sistema.
+siguiente (NodoHistorial*): Enlace a la operacion anterior.
+cima (NodoHistorial*): Operacion mas reciente de la pila.
+
+8. CLASE SISTEMACAFETERIA
+
+productos (ArregloProductos): Arreglo principal de productos.
+arbolProductos (ArbolProductos): Arbol para buscar y recorrer productos por codigo.
+colaPedidos (ColaPedidos): Cola FIFO de pedidos pendientes.
+listaProcesados (ListaProcesados): Lista de pedidos entregados.
+historial (Historial): Pila de operaciones realizadas.
+siguienteNumeroPedido (int): Numero que se asignara al proximo pedido.
+
+9. VARIABLES TEMPORALES IMPORTANTES
+
+productosIniciales (Producto[8]): Arreglo fijo con los ocho productos precargados.
+opcion (int): Opcion seleccionada en los menus.
+tipoBusqueda (int): Selecciona la busqueda secuencial o binaria.
+encontrado (Producto): Recibe una copia del producto encontrado.
+encontradoProducto (bool): Indica si la busqueda encontro el producto.
+inicio, final y medio (int): Limites e indice medio de la busqueda binaria.
+arregloNuevo (Producto*): Nuevo arreglo durante la ampliacion de capacidad.
+actual, temporal y nuevo (punteros a nodos): Recorren, conservan o crean nodos en las estructuras enlazadas.
+
+NOTA
+El nombre del cliente forma parte de cada Pedido. En la estructura actual no hay una clase independiente de clientes.
